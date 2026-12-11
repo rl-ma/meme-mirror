@@ -1,41 +1,37 @@
-<p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="meme-mirror: real-time facial expression and hand-pose meme matcher">
-</p>
+# Meme Mirror
 
-<h3 align="center">Make a face at your webcam, summon the matching internet meme</h3>
+**Make a face at your webcam, summon the matching internet meme**
 
-<p align="center">
-  Real-time deep learning pose matching running 24/7 — 100% in your browser via ONNX.<br>
-  <a href="https://rl-ma-meme-mirror.hf.space"><strong>Live Web App</strong></a> · <a href="https://huggingface.co/spaces/rl-ma/meme-mirror">Hugging Face Space</a> · <a href="https://colab.research.google.com/github/rl-ma/meme-mirror/blob/main/MGSC673_Meme_Driven_IDE.ipynb">Open Notebook in Colab</a>
-</p>
+Real-time deep learning pose matching running 24/7 — 100% in your browser via ONNX.  
+<a href="https://rl-ma-meme-mirror.hf.space"><strong>Live Web App</strong></a> · <a href="https://huggingface.co/spaces/rl-ma/meme-mirror">Hugging Face Space</a> · <a href="https://colab.research.google.com/github/rl-ma/meme-mirror/blob/main/MGSC673_Meme_Driven_IDE.ipynb">Open Notebook in Colab</a>
 
-<br>
+---
 
-<p align="center">
-  <img src="./assets/readme/section-what.svg" width="100%" alt="01 What it does: live webcam pose in, instant side-by-side meme match out">
-</p>
+## 01 · What it does
+
+*Live webcam pose in, instant side-by-side meme match out.*
 
 - **Zero-install browser inference.** Runs locally on your device via ONNX Runtime Web — webcam frames never leave your laptop.
 - **Zero false triggers while working.** Trained with a dedicated `neutral` coding posture class, reaching **`100.00%` unseen-session accuracy** and **`0.00%` Neutral False-Trigger Rate**.
 - **Two deep learning paradigms head-to-head.** Benchmarks end-to-end CNN transfer learning (`ResNet-50` / `ResNet-18` + Grad-CAM) against lightweight geometric landmark networks (`0.28 MB` PyTorch MLP & temporal LSTM).
 - **Zero-leakage evaluation.** All splits are strictly session-disjoint across `1,744` balanced webcam frames and `8` classes so the model cannot memorize lighting or background.
 
-<br>
+---
 
-<p align="center">
-  <img src="./assets/readme/section-how.svg" width="100%" alt="02 How it works: ResNet transfer learning vs 104-dim MediaPipe landmarks">
-</p>
+## 02 · How it works
+
+*Resnet transfer learning vs 104-dim mediapipe landmarks.*
 
 1. **Capture multi-session poses.** Record `1,744` balanced frames across `8` classes (`neutral` + `7` iconic meme poses) across separate sessions to isolate generalization from background cues.
 2. **Solution 1 — Image Transfer Learning (`ResNet-50` & `ResNet-18`).** Fine-tune pretrained CNN backbones directly on `224×224` RGB frames with **Grad-CAM** explainability overlays — achieving `100.00%` unseen-session accuracy.
 3. **Solution 2 — Geometric Landmarks (`MLP` & `LSTM`).** Extract `104`-dim scale- and background-invariant 3D MediaPipe facial blendshapes + hand-to-face geometry, classifying with a `0.28 MB` PyTorch MLP (`96.83%` tuned accuracy) and a 2-layer temporal LSTM.
 4. **Export to ONNX & deploy.** Ship quantized browser inference to Hugging Face Spaces alongside a local Cover Flow webcam demo (`Apple MPS / CUDA / CPU`).
 
-<br>
+---
 
-<p align="center">
-  <img src="./assets/readme/section-start.svg" width="100%" alt="03 Get started: try it live in your browser, or run locally on MPS or CUDA">
-</p>
+## 03 · Get started
+
+*Try it live in your browser, or run locally on mps or cuda.*
 
 ### Option 1 · Try it live (zero install)
 
@@ -94,8 +90,6 @@ Inspired by [this Instagram Reel](https://www.instagram.com/reel/Ddm5NJHvjQU/?rp
 
 </details>
 
-<br>
+---
 
-<p align="center">
-  MGSC 673 · McGill Desautels MMA · Individual Deep Learning Project (Ruilei Ma)
-</p>
+*MGSC 673 · McGill Desautels MMA · Individual Deep Learning Project (Ruilei Ma)*
